@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Udhar Khata - Digital Ledger</title>
+  <title>उधार खाता - डिजिटल बही खाता</title>
   <meta name="theme-color" content="#1d4ed8">
   <style>
     :root {
@@ -54,6 +54,28 @@
       overflow: hidden;
     }
 
+    /* Touch Ripple Animation */
+    .touch-ripple {
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(37, 99, 235, 0.12) 60%, transparent 100%);
+      border: 1.5px solid rgba(37, 99, 235, 0.45);
+      pointer-events: none;
+      z-index: 95;
+      transform: scale(0.2);
+      opacity: 1;
+      animation: touchRippleAnim 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes touchRippleAnim {
+      0% { transform: scale(0.2); opacity: 0.95; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
     /* Install Banner */
     .install-banner {
       background: linear-gradient(90deg, var(--primary-dark), var(--primary));
@@ -79,9 +101,14 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.14s ease;
     }
 
-    /* FULL SCREEN MOBILE AUTH SCREENS (HEADING & INPUT STABLE AT TOP, BUTTON CLEAR ABOVE SAFE AREA) */
+    .install-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* FULL SCREEN MOBILE AUTH SCREENS */
     .auth-screen {
       flex: 1;
       height: 100%;
@@ -123,6 +150,32 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .auth-back-btn:active {
+      transform: scale(0.9);
+      background: #e2e8f0;
+    }
+
+    .change-number-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .change-number-btn:active {
+      transform: scale(0.93);
+      background: #dbeafe;
     }
 
     .brand-box {
@@ -292,11 +345,70 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.12s, opacity 0.2s;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, box-shadow 0.2s;
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.95);
+    }
+
+    .btn-content {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-auth-anim {
+      animation: authButtonFloat 2.8s ease-in-out infinite;
+    }
+
+    .btn-auth-anim::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-20deg);
+      animation: btnShimmer 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes authButtonFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes btnShimmer {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    .btn.is-busy {
+      pointer-events: none;
+      animation: none;
+    }
+
+    .btn.is-busy::after {
+      display: none;
+    }
+
+    .btn-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.6px solid rgba(255, 255, 255, 0.34);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     .btn-primary {
@@ -314,7 +426,7 @@
       box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
     }
 
-    /* DASHBOARD FULL HEIGHT FLEX LAYOUT (FIXED TOP WALLET + FIXED BOTTOM + SCROLLABLE ENTRIES) */
+    /* DASHBOARD FULL HEIGHT FLEX LAYOUT */
     #dashboardPage {
       flex: 1;
       display: flex;
@@ -378,6 +490,11 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .logout-btn:active {
+      transform: scale(0.9);
     }
 
     .due-card-wrap {
@@ -394,6 +511,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .due-label {
@@ -430,6 +548,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       background: var(--bg);
     }
 
@@ -440,18 +559,123 @@
       color: var(--text);
     }
 
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
     .show-all-btn {
       background: var(--primary-light);
       color: var(--primary);
       border: 1px solid #bfdbfe;
       border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 12.5px;
+      padding: 6px 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+
+    .show-all-btn:active {
+      transform: scale(0.93);
+    }
+
+    .graph-btn {
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+
+    .graph-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Entry Loading Message Card (Shown Only When Initial Entries Are Not Ready Yet) */
+    .entry-loading-message {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .entry-loading-spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid #dbeafe;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .entry-loading-text {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* New Card Appearing & Glowing While Syncing Silently (No Text Inside) */
+    .incoming-glow-card {
+      position: relative;
+      height: 68px;
+      border-radius: 15px;
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.18);
+      animation: cardAppearGlow 0.28s cubic-bezier(0.22, 1, 0.36, 1), cardGlowPulse 1.35s ease-in-out infinite;
+    }
+
+    .incoming-glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, rgba(239, 246, 255, 0.35) 20%, rgba(147, 197, 253, 0.55) 50%, rgba(239, 246, 255, 0.35) 80%);
+      transform: translateX(-100%);
+      animation: cardShineSweep 1.2s ease-in-out infinite;
+    }
+
+    @keyframes cardAppearGlow {
+      from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cardGlowPulse {
+      0%, 100% {
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+        border-color: #93c5fd;
+      }
+      50% {
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.32);
+        border-color: #3b82f6;
+      }
+    }
+
+    @keyframes cardShineSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
 
     /* Scrollable Middle Area for Entries */
@@ -478,6 +702,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      animation: cardEnter 0.25s ease-out;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .entry-left {
@@ -586,8 +816,8 @@
       font-size: 15px;
     }
 
-    /* Fresh New Page: All Udhar */
-    #allUdharPage {
+    /* Subpages: All Udhar & Top Items Graph */
+    #allUdharPage, #itemGraphPage {
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -618,6 +848,11 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .back-btn:active {
+      transform: scale(0.9);
     }
 
     .subpage-title {
@@ -630,6 +865,149 @@
       margin: 1px 0 0 0;
       font-size: 11.5px;
       color: #bfdbfe;
+    }
+
+    /* Professional Analytics / Graph Styles */
+    .analytics-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-mini-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .stat-mini-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stat-mini-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text);
+      margin: 4px 0 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .graph-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .graph-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .graph-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .graph-pill {
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .bar-item-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .rank-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rank-1 { background: #fef3c7; color: #b45309; }
+    .rank-2 { background: #e2e8f0; color: #334155; }
+    .rank-3 { background: #ffedd5; color: #c2410c; }
+    .rank-other { background: #f1f5f9; color: #64748b; }
+
+    .bar-item-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bar-stats {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bar-stats span {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* TOP MODAL FOR ADD UDHAR & PAID */
@@ -678,65 +1056,67 @@
       cursor: pointer;
     }
 
-    /* Custom Alert Modal */
-    .alert-backdrop {
+    /* Professional App Alert Dialog */
+    .app-alert-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      z-index: 70;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 90;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 22px;
+      animation: alertFadeIn 0.18s ease-out;
     }
 
-    .alert-box {
+    @keyframes alertFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .app-alert-card {
       width: 100%;
-      max-width: 340px;
-      background: #fff;
-      border-radius: 20px;
-      padding: 22px 20px;
+      max-width: 350px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px 20px 18px 20px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+      border: 1px solid #e2e8f0;
+      animation: alertCardPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .alert-msg {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0 0 18px 0;
+    @keyframes alertCardPop {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Loader */
-    .loader-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.85);
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
+    .app-alert-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      margin: 0 auto 12px auto;
     }
 
-    .spinner {
-      width: 32px;
-      height: 32px;
-      border: 3.5px solid #e2e8f0;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      margin-bottom: 8px;
+    .app-alert-title {
+      margin: 0 0 6px 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text);
     }
 
-    .loader-text {
-      font-size: 12px;
-      font-weight: 700;
+    .app-alert-msg {
+      font-size: 14px;
+      font-weight: 600;
       color: #475569;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+      margin: 0 0 18px 0;
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -745,15 +1125,14 @@
   <div class="app-shell">
     <!-- PWA Install Banner -->
     <div id="installBanner" class="install-banner hide">
-      <span>App ko phone ki home screen par install karein</span>
-      <button id="installBtn" class="install-btn">Install</button>
+      <span>ऐप को फ़ोन की होम स्क्रीन पर इंस्टॉल करें</span>
+      <button id="installBtn" class="install-btn">इंस्टॉल करें</button>
     </div>
 
     <!-- STEP 1: MOBILE NUMBER FULL SCREEN PAGE -->
     <div id="mobileStepPage" class="auth-screen">
       <div class="auth-top">
         <div class="brand-box">
-          <!-- Professional Udhar Khata Logo -->
           <div class="logo-wrap">
             <svg width="72" height="72" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -770,26 +1149,28 @@
               <path d="M57 60L60.5 63.5L67.5 56.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h1 class="brand-title">Udhar Khata</h1>
-          <p class="brand-sub">Digital Hisab-Kitab &amp; Ledger Book</p>
+          <h1 class="brand-title">उधार खाता</h1>
+          <p class="brand-sub">डिजिटल हिसाब-किताब और बही खाता</p>
         </div>
 
         <div id="authToast" class="status-toast hide"></div>
 
-        <label class="field-label">Mobile Number</label>
+        <label class="field-label">मोबाइल नंबर</label>
         <div class="phone-input-group">
           <span class="country-code">+91</span>
-          <input type="tel" id="authMobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" class="phone-field">
+          <input type="tel" id="authMobile" maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर" class="phone-field">
         </div>
       </div>
 
       <div class="auth-bottom">
-        <button onclick="goToOtpPage()" class="btn btn-primary">
-          <span>Get OTP</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
+        <button id="getOtpBtn" onclick="goToOtpPage()" class="btn btn-primary btn-auth-anim">
+          <span class="btn-content">
+            <span>ओटीपी प्राप्त करें</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
         </button>
       </div>
     </div>
@@ -798,14 +1179,16 @@
     <div id="otpStepPage" class="auth-screen hide">
       <div class="auth-top">
         <div class="auth-nav">
-          <button onclick="backToMobilePage()" class="auth-back-btn" title="Back">
+          <button onclick="handleBackAction()" class="auth-back-btn" title="पीछे जाएं">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           </button>
-          <span style="font-size: 12px; font-weight: 700; color: var(--muted);">OTP Verification</span>
-          <div style="width: 36px;"></div>
+          <span style="font-size: 12px; font-weight: 700; color: var(--muted);">ओटीपी सत्यापन</span>
+          <button onclick="changeMobileNumber()" class="change-number-btn" title="नंबर बदलें">
+            <span>नंबर बदलें</span>
+          </button>
         </div>
 
         <div class="brand-box" style="margin-bottom: 14px;">
@@ -819,33 +1202,35 @@
               <path d="M57 60L60.5 63.5L67.5 56.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h2 class="brand-title" style="font-size: 21px;">OTP Verify Karein</h2>
+          <h2 class="brand-title" style="font-size: 21px;">ओटीपी सत्यापित करें</h2>
           <div class="mobile-pill">
             <span>+91</span>
             <span id="displayOtpMobile"></span>
           </div>
         </div>
 
-        <label class="field-label">Auto-Filled OTP</label>
+        <label class="field-label">स्वतः भरा गया ओटीपी</label>
         <input type="text" id="authOtp" readonly placeholder="----" class="input-control otp-box">
 
-        <!-- New User Registration Input (Hidden initially) -->
         <div id="registerSection" class="reg-box hide">
-          <p class="reg-hint">Yeh mobile number registered nahi hai. Apna poora naam likhein:</p>
-          <label class="field-label">Poora Naam (Full Name)</label>
-          <input type="text" id="regName" placeholder="Apna naam likhein" class="input-control" style="margin-bottom: 0; background: #ffffff;">
+          <p class="reg-hint">यह मोबाइल नंबर पंजीकृत नहीं है। अपना पूरा नाम लिखें:</p>
+          <label class="field-label">पूरा नाम</label>
+          <input type="text" id="regName" placeholder="अपना पूरा नाम लिखें" class="input-control" style="margin-bottom: 0; background: #ffffff;">
         </div>
       </div>
 
       <div class="auth-bottom">
-        <button onclick="verifyOtpAndLogin()" id="loginActionBtn" class="btn btn-primary">Login</button>
-        <button onclick="handleRegister()" id="registerActionBtn" class="btn btn-success hide">Register</button>
+        <button onclick="verifyOtpAndLogin()" id="loginActionBtn" class="btn btn-primary btn-auth-anim">
+          <span class="btn-content">लॉगिन करें</span>
+        </button>
+        <button onclick="handleRegister()" id="registerActionBtn" class="btn btn-success btn-auth-anim hide">
+          <span class="btn-content">पंजीकरण करें</span>
+        </button>
       </div>
     </div>
 
-    <!-- MAIN DASHBOARD PAGE (WALLET & BOTTOM FIXED, ENTRIES SCROLLABLE) -->
+    <!-- MAIN DASHBOARD PAGE -->
     <div id="dashboardPage" class="hide">
-      <!-- Fixed Top Section -->
       <div class="dashboard-fixed-top">
         <header class="top-header">
           <div class="header-brand">
@@ -858,11 +1243,11 @@
               </svg>
             </div>
             <div>
-              <p class="greet-small">Namaste,</p>
-              <h2 id="userNameDisplay" class="user-name">User</h2>
+              <p class="greet-small">नमस्ते,</p>
+              <h2 id="userNameDisplay" class="user-name">उपयोगकर्ता</h2>
             </div>
           </div>
-          <button onclick="logout()" class="logout-btn" title="Logout">
+          <button onclick="logout()" class="logout-btn" title="लॉगआउट">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
               <polyline points="16 17 21 12 16 7"></polyline>
@@ -871,11 +1256,10 @@
           </button>
         </header>
 
-        <!-- Fixed Wallet / Total Due Card -->
         <div class="due-card-wrap">
-          <div class="due-card">
+          <div id="dueCard" class="due-card">
             <div>
-              <p class="due-label">Total Due (Kul Baki)</p>
+              <p class="due-label">कुल बकाया (कुल बाकी)</p>
               <h1 id="totalDueAmount" class="due-amount">₹ 0</h1>
             </div>
             <div class="due-icon-badge">
@@ -888,16 +1272,27 @@
           </div>
         </div>
 
-        <!-- Fixed Section Title Bar -->
+        <!-- Section Title Bar with Top Items Graph Button on the Left of Show All -->
         <div class="section-bar">
-          <h3 class="section-title">All Entries</h3>
-          <button onclick="openAllUdharPage()" class="show-all-btn">
-            <span>Show All</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
+          <h3 class="section-title">सभी प्रविष्टियाँ</h3>
+          <div class="section-actions">
+            <button onclick="openItemGraphPage()" class="graph-btn" title="सबसे ज़्यादा सामान ग्राफ़">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>सबसे ज़्यादा सामान</span>
+            </button>
+
+            <button onclick="openAllUdharPage()" class="show-all-btn">
+              <span>सभी देखें</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -906,46 +1301,70 @@
         <div id="entriesContainer" class="entries-list"></div>
       </div>
 
-      <!-- Fixed Bottom Bar: Add Udhar (Left) & Paid (Right) -->
+      <!-- Fixed Bottom Bar -->
       <div class="bottom-bar">
         <div class="bottom-bar-inner">
           <button onclick="openModal('UDHAR')" class="btn btn-danger">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="16"></line>
-              <line x1="8" y1="12" x2="16" y2="12"></line>
-            </svg>
-            <span>Add Udhar</span>
+            <span class="btn-content">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              <span>उधार जोड़ें</span>
+            </span>
           </button>
 
           <button onclick="openModal('PAID')" class="btn btn-success">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
-            <span>Paid</span>
+            <span class="btn-content">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>जमा / भुगतान</span>
+            </span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- FRESH NEW PAGE: ALL UDHAR (FIXED HEADER + SCROLLABLE LIST) -->
+    <!-- FRESH NEW PAGE: ALL UDHAR -->
     <div id="allUdharPage" class="hide">
       <div class="subpage-header">
-        <button onclick="closeAllUdharPage()" class="back-btn" title="Back">
+        <button onclick="handleBackAction()" class="back-btn" title="पीछे जाएं">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
         </button>
         <div>
-          <h2 class="subpage-title">All Udhar</h2>
-          <p class="subpage-sub">Poora udhar record (Latest Upar)</p>
+          <h2 class="subpage-title">सभी उधार</h2>
+          <p class="subpage-sub">पूरा उधार रिकॉर्ड (नया सबसे ऊपर)</p>
         </div>
       </div>
 
       <div class="entries-scroll-area" style="padding-top: 14px;">
         <div id="allUdharContainer" class="entries-list"></div>
+      </div>
+    </div>
+
+    <!-- FRESH NEW PAGE: TOP SAMAN GRAPH (MOST FREQUENT ITEMS) -->
+    <div id="itemGraphPage" class="hide">
+      <div class="subpage-header">
+        <button onclick="handleBackAction()" class="back-btn" title="पीछे जाएं">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <div>
+          <h2 class="subpage-title">सबसे ज़्यादा लिया गया सामान</h2>
+          <p class="subpage-sub">उधार प्रविष्टियों की आवृत्ति और विश्लेषण ग्राफ़</p>
+        </div>
+      </div>
+
+      <div class="entries-scroll-area" style="padding-top: 14px;">
+        <div id="itemGraphContainer"></div>
       </div>
     </div>
   </div>
@@ -954,44 +1373,175 @@
   <div id="txModal" class="modal-backdrop hide">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modalTitle" class="modal-title">Add Udhar</h3>
-        <button onclick="closeModal()" class="close-x">&times;</button>
+        <h3 id="modalTitle" class="modal-title">उधार जोड़ें</h3>
+        <button onclick="handleBackAction()" class="close-x">&times;</button>
       </div>
 
       <input type="hidden" id="txType">
 
-      <label class="field-label">Amount (₹)</label>
+      <label class="field-label">राशि (₹)</label>
       <input type="number" id="txAmount" inputmode="decimal" placeholder="0" class="input-control">
 
-      <label class="field-label">Note / Details</label>
-      <input type="text" id="txDesc" placeholder="Kya saman diya ya payment details" class="input-control">
+      <label class="field-label">नोट / विवरण</label>
+      <input type="text" id="txDesc" placeholder="क्या सामान दिया या भुगतान विवरण" class="input-control">
 
-      <button onclick="submitTransaction()" id="saveTxBtn" class="btn btn-danger">Save Entry</button>
+      <button onclick="submitTransaction()" id="saveTxBtn" class="btn btn-danger">
+        <span class="btn-content">प्रविष्टि सहेजें</span>
+      </button>
     </div>
   </div>
 
-  <!-- CUSTOM ALERT MODAL -->
-  <div id="customAlert" class="alert-backdrop hide">
-    <div class="alert-box">
-      <p id="customAlertMsg" class="alert-msg"></p>
-      <button onclick="closeCustomAlert()" class="btn btn-primary" style="padding: 12px;">OK</button>
+  <!-- PROFESSIONAL APP ALERT DIALOG -->
+  <div id="customAlert" class="app-alert-backdrop hide">
+    <div class="app-alert-card">
+      <div class="app-alert-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h4 class="app-alert-title">सूचना</h4>
+      <p id="customAlertMsg" class="app-alert-msg"></p>
+      <button onclick="closeCustomAlert()" class="btn btn-primary" style="padding: 12px 16px;">ठीक है</button>
     </div>
-  </div>
-
-  <!-- LOADING OVERLAY -->
-  <div id="loadingOverlay" class="loader-overlay hide">
-    <div class="spinner"></div>
-    <div class="loader-text">Syncing...</div>
   </div>
 
   <script>
-    // APNA DEPLOYED GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN
     const API_URL = "https://script.google.com/macros/s/AKfycbz7m_E4jsEqOUMYUYyPc87EHrZMMF6J33noPCR9Rul8EDnr-K3ZMKYvV6aGDUQkWhisJA/exec";
 
     let currentUser = JSON.parse(localStorage.getItem('udhar_user')) || null;
-    let allTransactions = [];
+    const cacheKey = () => currentUser ? `udhar_cache_${currentUser.userId}` : 'udhar_cache_guest';
+    let cachedState = currentUser ? (JSON.parse(localStorage.getItem(cacheKey())) || null) : null;
+    let allTransactions = cachedState?.transactions || [];
+    let currentTotalDue = cachedState?.totalDue || 0;
+    let isHandlingPopState = false;
+    let isSyncing = false;
+    let entriesReady = allTransactions.length > 0;
+    let incomingEntries = [];
 
-    // Dynamic Viewport Height Fix for Mobile Browsers & Address/Nav Bars
+    function spawnTouchRipple(x, y) {
+      const ripple = document.createElement('span');
+      ripple.className = 'touch-ripple';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      document.body.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+        spawnTouchRipple(e.clientX, e.clientY);
+      }
+    }, { passive: true });
+
+    function setButtonBusy(btnId, busy, busyText) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      const contentEl = btn.querySelector('.btn-content');
+      if (busy) {
+        if (contentEl && !btn.dataset.origHtml) {
+          btn.dataset.origHtml = contentEl.innerHTML;
+        }
+        btn.classList.add('is-busy');
+        if (contentEl) {
+          contentEl.innerHTML = `<span class="btn-spinner"></span><span>${escapeHtml(busyText || 'कृपया प्रतीक्षा करें...')}</span>`;
+        }
+      } else {
+        btn.classList.remove('is-busy');
+        if (contentEl && btn.dataset.origHtml) {
+          contentEl.innerHTML = btn.dataset.origHtml;
+        }
+      }
+    }
+
+    function saveCache(transactions, totalDue) {
+      if (!currentUser) return;
+      try {
+        localStorage.setItem(cacheKey(), JSON.stringify({
+          transactions,
+          totalDue,
+          updatedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function getCurrentRoute() {
+      if (!document.getElementById('customAlert').classList.contains('hide')) return 'alert';
+      if (!document.getElementById('txModal').classList.contains('hide')) return 'modal';
+      if (!document.getElementById('allUdharPage').classList.contains('hide')) return 'allUdhar';
+      if (!document.getElementById('itemGraphPage').classList.contains('hide')) return 'itemGraph';
+      if (!document.getElementById('otpStepPage').classList.contains('hide')) return 'otp';
+      if (!document.getElementById('dashboardPage').classList.contains('hide')) return 'dashboard';
+      return 'mobile';
+    }
+
+    function pushAppState(routeName) {
+      if (isHandlingPopState) return;
+      try {
+        history.pushState({ udharRoute: routeName, ts: Date.now() }, '', '#' + routeName);
+      } catch (e) {}
+    }
+
+    function handleBackAction() {
+      const route = getCurrentRoute();
+      if (route === 'alert') {
+        document.getElementById('customAlert').classList.add('hide');
+        return;
+      }
+      if (route === 'modal') {
+        document.getElementById('txModal').classList.add('hide');
+        document.getElementById('txAmount').value = '';
+        document.getElementById('txDesc').value = '';
+        return;
+      }
+      if (route === 'allUdhar') {
+        closeAllUdharPage(true);
+        return;
+      }
+      if (route === 'itemGraph') {
+        closeItemGraphPage(true);
+        return;
+      }
+      if (route === 'otp') {
+        backToMobilePage(true);
+        return;
+      }
+      if (history.length > 1) {
+        history.back();
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      isHandlingPopState = true;
+      const route = getCurrentRoute();
+
+      if (route === 'alert') {
+        document.getElementById('customAlert').classList.add('hide');
+      } else if (route === 'modal') {
+        document.getElementById('txModal').classList.add('hide');
+        document.getElementById('txAmount').value = '';
+        document.getElementById('txDesc').value = '';
+      } else if (route === 'allUdhar') {
+        document.getElementById('allUdharPage').classList.add('hide');
+        document.getElementById('dashboardPage').classList.remove('hide');
+      } else if (route === 'itemGraph') {
+        document.getElementById('itemGraphPage').classList.add('hide');
+        document.getElementById('dashboardPage').classList.remove('hide');
+      } else if (route === 'otp') {
+        document.getElementById('otpStepPage').classList.add('hide');
+        document.getElementById('mobileStepPage').classList.remove('hide');
+        document.getElementById('authOtp').value = '';
+        document.getElementById('registerSection').classList.add('hide');
+        document.getElementById('loginActionBtn').classList.remove('hide');
+        document.getElementById('registerActionBtn').classList.add('hide');
+      }
+
+      setTimeout(() => {
+        isHandlingPopState = false;
+      }, 50);
+    });
+
     function syncAppHeight() {
       const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       document.querySelector('.app-shell').style.height = vh + 'px';
@@ -1007,8 +1557,8 @@
       const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
 
       const manifest = {
-        name: "Udhar Khata Book",
-        short_name: "UdharKhata",
+        name: "उधार खाता बही",
+        short_name: "उधारखाता",
         start_url: "./",
         display: "standalone",
         background_color: "#f1f5f9",
@@ -1029,7 +1579,7 @@
         const sw = `
           self.addEventListener('install', () => self.skipWaiting());
           self.addEventListener('fetch', (e) => {
-            e.respondWith(fetch(e.request).catch(() => new Response("Offline")));
+            e.respondWith(fetch(e.request).catch(() => new Response("ऑफ़लाइन")));
           });
         `;
         const swBlob = new Blob([sw], { type: 'application/javascript' });
@@ -1059,15 +1609,20 @@
     function showAlert(msg) {
       document.getElementById('customAlertMsg').textContent = msg;
       document.getElementById('customAlert').classList.remove('hide');
+      pushAppState('alert');
     }
 
     function closeCustomAlert() {
+      const wasVisible = !document.getElementById('customAlert').classList.contains('hide');
       document.getElementById('customAlert').classList.add('hide');
+      if (wasVisible && !isHandlingPopState && history.state && history.state.udharRoute === 'alert') {
+        history.back();
+      }
     }
 
     function formatIST(dateVal) {
       if (!dateVal) {
-        return new Intl.DateTimeFormat('en-IN', {
+        return new Intl.DateTimeFormat('hi-IN', {
           timeZone: 'Asia/Kolkata',
           day: '2-digit',
           month: 'short',
@@ -1079,14 +1634,10 @@
       }
 
       const str = String(dateVal).trim();
-      if (/^\d{2}\s[A-Za-z]{3}\s\d{4}/.test(str)) {
-        return str;
-      }
-
       const parsed = new Date(str);
       if (isNaN(parsed.getTime())) return str;
 
-      return new Intl.DateTimeFormat('en-IN', {
+      return new Intl.DateTimeFormat('hi-IN', {
         timeZone: 'Asia/Kolkata',
         day: '2-digit',
         month: 'short',
@@ -1112,12 +1663,11 @@
 
     window.onload = () => {
       syncAppHeight();
-      if (currentUser) showDashboard();
+      try {
+        history.replaceState({ udharRoute: currentUser ? 'dashboard' : 'mobile', ts: Date.now() }, '');
+      } catch (e) {}
+      if (currentUser) showDashboard(true);
     };
-
-    function showLoader(show) {
-      document.getElementById('loadingOverlay').classList.toggle('hide', !show);
-    }
 
     async function callApi(payload) {
       const res = await fetch(API_URL, {
@@ -1130,83 +1680,114 @@
     async function goToOtpPage() {
       const mobile = document.getElementById('authMobile').value.trim();
       if (!/^\d{10}$/.test(mobile)) {
-        return showAlert("Sahi 10-digit mobile number dalein");
+        return showAlert("कृपया सही 10 अंकों का मोबाइल नंबर डालें");
       }
 
       document.getElementById('authToast').classList.add('hide');
+      setButtonBusy('getOtpBtn', true, 'ओटीपी भेजा जा रहा है...');
 
-      showLoader(true);
-      const res = await callApi({ action: 'send_otp', mobile });
-      showLoader(false);
+      try {
+        const res = await callApi({ action: 'send_otp', mobile });
+        if (res.status === 'success') {
+          document.getElementById('displayOtpMobile').textContent = mobile;
+          document.getElementById('authOtp').value = res.otp;
 
-      if (res.status === 'success') {
-        document.getElementById('displayOtpMobile').textContent = mobile;
-        document.getElementById('authOtp').value = res.otp;
+          document.getElementById('registerSection').classList.add('hide');
+          document.getElementById('regName').value = '';
+          document.getElementById('loginActionBtn').classList.remove('hide');
+          document.getElementById('registerActionBtn').classList.add('hide');
 
-        document.getElementById('registerSection').classList.add('hide');
-        document.getElementById('regName').value = '';
-        document.getElementById('loginActionBtn').classList.remove('hide');
-        document.getElementById('registerActionBtn').classList.add('hide');
-
-        document.getElementById('mobileStepPage').classList.add('hide');
-        document.getElementById('otpStepPage').classList.remove('hide');
-      } else {
-        showAlert(res.message || "OTP bhejne me dikkat hui");
+          document.getElementById('mobileStepPage').classList.add('hide');
+          document.getElementById('otpStepPage').classList.remove('hide');
+          pushAppState('otp');
+        } else {
+          showAlert(res.message || "ओटीपी भेजने में समस्या हुई");
+        }
+      } catch (e) {
+        showAlert("नेटवर्क से जुड़ने में समस्या हुई");
+      } finally {
+        setButtonBusy('getOtpBtn', false);
       }
     }
 
-    function backToMobilePage() {
+    function changeMobileNumber() {
+      backToMobilePage(true);
+      const mobileInput = document.getElementById('authMobile');
+      if (mobileInput) {
+        mobileInput.focus();
+        mobileInput.select();
+      }
+    }
+
+    function backToMobilePage(fromButton = false) {
       document.getElementById('otpStepPage').classList.add('hide');
       document.getElementById('mobileStepPage').classList.remove('hide');
       document.getElementById('authOtp').value = '';
       document.getElementById('registerSection').classList.add('hide');
       document.getElementById('loginActionBtn').classList.remove('hide');
       document.getElementById('registerActionBtn').classList.add('hide');
+      if (fromButton && !isHandlingPopState && history.state && history.state.udharRoute === 'otp') {
+        history.back();
+      }
     }
 
     async function verifyOtpAndLogin() {
       const mobile = document.getElementById('authMobile').value.trim();
       const otp = document.getElementById('authOtp').value.trim();
       if (!/^\d{10}$/.test(mobile) || !otp) {
-        return showAlert("OTP verify nahi ho paya");
+        return showAlert("ओटीपी सत्यापित नहीं हो सका");
       }
 
-      showLoader(true);
-      const res = await callApi({ action: 'verify_otp', mobile, otp });
-      showLoader(false);
+      setButtonBusy('loginActionBtn', true, 'लॉगिन हो रहा है...');
 
-      if (res.status === 'success') {
-        if (res.registered) {
-          currentUser = res.user;
-          localStorage.setItem('udhar_user', JSON.stringify(currentUser));
-          showDashboard();
+      try {
+        const res = await callApi({ action: 'verify_otp', mobile, otp });
+        if (res.status === 'success') {
+          if (res.registered) {
+            currentUser = res.user;
+            localStorage.setItem('udhar_user', JSON.stringify(currentUser));
+            const existingCache = JSON.parse(localStorage.getItem(cacheKey())) || null;
+            allTransactions = existingCache?.transactions || [];
+            currentTotalDue = existingCache?.totalDue || 0;
+            entriesReady = allTransactions.length > 0;
+            showDashboard();
+          } else {
+            document.getElementById('loginActionBtn').classList.add('hide');
+            document.getElementById('registerSection').classList.remove('hide');
+            document.getElementById('registerActionBtn').classList.remove('hide');
+            document.getElementById('regName').focus();
+          }
         } else {
-          document.getElementById('loginActionBtn').classList.add('hide');
-          document.getElementById('registerSection').classList.remove('hide');
-          document.getElementById('registerActionBtn').classList.remove('hide');
-          document.getElementById('regName').focus();
+          showAlert(res.message || "अमान्य ओटीपी");
         }
-      } else {
-        showAlert(res.message || "Invalid OTP");
+      } catch (e) {
+        showAlert("नेटवर्क से जुड़ने में समस्या हुई");
+      } finally {
+        setButtonBusy('loginActionBtn', false);
       }
     }
 
     async function handleRegister() {
       const name = document.getElementById('regName').value.trim();
       const mobile = document.getElementById('authMobile').value.trim();
-      if (!name) return showAlert("Apna poora naam likhein");
+      if (!name) return showAlert("कृपया अपना पूरा नाम लिखें");
 
-      showLoader(true);
-      const res = await callApi({ action: 'register', name, mobile });
-      showLoader(false);
+      setButtonBusy('registerActionBtn', true, 'पंजीकरण हो रहा है...');
 
-      if (res.status === 'success') {
-        backToMobilePage();
-        const toast = document.getElementById('authToast');
-        toast.textContent = "Registration safaltapoorvak ho gaya! Ab Get OTP par click karke Login karein.";
-        toast.classList.remove('hide');
-      } else {
-        showAlert(res.message || "Registration fail ho gaya");
+      try {
+        const res = await callApi({ action: 'register', name, mobile });
+        if (res.status === 'success') {
+          backToMobilePage(true);
+          const toast = document.getElementById('authToast');
+          toast.textContent = "पंजीकरण सफलतापूर्वक हो गया! अब 'ओटीपी प्राप्त करें' पर क्लिक करके लॉगिन करें।";
+          toast.classList.remove('hide');
+        } else {
+          showAlert(res.message || "पंजीकरण विफल रहा");
+        }
+      } catch (e) {
+        showAlert("नेटवर्क से जुड़ने में समस्या हुई");
+      } finally {
+        setButtonBusy('registerActionBtn', false);
       }
     }
 
@@ -1215,44 +1796,91 @@
       location.reload();
     }
 
-    async function showDashboard() {
+    function refreshVisibleViews() {
+      document.getElementById('totalDueAmount').textContent = formatINR(currentTotalDue);
+      renderEntries(allTransactions, 'entriesContainer', { includeIncoming: true });
+
+      if (!document.getElementById('allUdharPage').classList.contains('hide')) {
+        const onlyUdhar = allTransactions.filter(t => t.type === 'UDHAR');
+        const incomingUdhar = incomingEntries.filter(t => t.type === 'UDHAR');
+        renderEntries(onlyUdhar, 'allUdharContainer', { customIncoming: incomingUdhar });
+      }
+
+      if (!document.getElementById('itemGraphPage').classList.contains('hide')) {
+        renderItemFrequencyGraph();
+      }
+    }
+
+    async function showDashboard(isInitialLoad = false) {
       document.getElementById('mobileStepPage').classList.add('hide');
       document.getElementById('otpStepPage').classList.add('hide');
       document.getElementById('allUdharPage').classList.add('hide');
+      document.getElementById('itemGraphPage').classList.add('hide');
       document.getElementById('dashboardPage').classList.remove('hide');
       document.getElementById('userNameDisplay').textContent = currentUser.name;
-      await loadDashboardData();
+      if (!isInitialLoad) {
+        try {
+          history.replaceState({ udharRoute: 'dashboard', ts: Date.now() }, '', '#dashboard');
+        } catch (e) {}
+      }
+      refreshVisibleViews();
+      syncDashboardInBackground();
     }
 
-    async function loadDashboardData() {
-      showLoader(true);
-      const res = await callApi({ action: 'get_dashboard', userId: currentUser.userId });
-      showLoader(false);
-
-      if (res.status === 'success') {
-        allTransactions = res.transactions || [];
-        document.getElementById('totalDueAmount').textContent = formatINR(res.totalDue);
-        renderEntries(allTransactions, 'entriesContainer');
-      } else {
-        showAlert(res.message || "Data load nahi ho paya");
+    async function syncDashboardInBackground() {
+      if (!currentUser || isSyncing) return;
+      isSyncing = true;
+      refreshVisibleViews();
+      try {
+        const res = await callApi({ action: 'get_dashboard', userId: currentUser.userId });
+        if (res.status === 'success') {
+          const serverTx = (res.transactions || []).map(item => ({ ...item, _pending: false }));
+          allTransactions = serverTx;
+          currentTotalDue = Number(res.totalDue || 0);
+          entriesReady = true;
+          saveCache(allTransactions, currentTotalDue);
+        }
+      } catch (e) {
+        if (allTransactions.length > 0) entriesReady = true;
+      } finally {
+        isSyncing = false;
+        refreshVisibleViews();
       }
     }
 
-    function renderEntries(list, containerId) {
+    function renderEntries(list, containerId, options = {}) {
       const container = document.getElementById(containerId);
-      if (!list || list.length === 0) {
-        container.innerHTML = `<div class="empty-state">Abhi koi entry nahi hai</div>`;
+      const activeIncoming = options.customIncoming
+        ? options.customIncoming
+        : (options.includeIncoming ? incomingEntries : []);
+
+      if (!entriesReady && isSyncing && (!list || list.length === 0)) {
+        container.innerHTML = `
+          <div class="entry-loading-message">
+            <div class="entry-loading-spinner"></div>
+            <p class="entry-loading-text">प्रविष्टियाँ अपडेट हो रही हैं, कृपया प्रतीक्षा करें...</p>
+          </div>
+        `;
         return;
       }
 
-      container.innerHTML = list.map(item => {
+      const incomingHtml = activeIncoming.map(() => `<div class="incoming-glow-card"></div>`).join('');
+
+      if (!list || list.length === 0) {
+        container.innerHTML = incomingHtml + `<div class="empty-state">अभी कोई प्रविष्टि नहीं है</div>`;
+        return;
+      }
+
+      const itemsHtml = list.map(item => {
         const isUdhar = item.type === 'UDHAR';
+        const typeLabel = isUdhar ? 'उधार' : 'जमा';
+        const fallbackDesc = isUdhar ? 'उधार' : 'जमा';
         return `
           <div class="entry-card">
             <div class="entry-left">
               <div class="entry-top-row">
-                <p class="entry-desc">${escapeHtml(item.description || 'Entry')}</p>
-                <span class="badge ${isUdhar ? 'badge-udhar' : 'badge-paid'}">${escapeHtml(item.type)}</span>
+                <p class="entry-desc">${escapeHtml(item.description || fallbackDesc)}</p>
+                <span class="badge ${isUdhar ? 'badge-udhar' : 'badge-paid'}">${escapeHtml(typeLabel)}</span>
               </div>
               <p class="entry-date">${escapeHtml(formatIST(item.date))}</p>
             </div>
@@ -1260,65 +1888,237 @@
               <p class="entry-amt ${isUdhar ? 'amt-udhar' : 'amt-paid'}">
                 ${isUdhar ? '+' : '-'} ${formatINR(item.amount)}
               </p>
-              <span class="entry-bal">Bal: ${formatINR(item.balance)}</span>
+              <span class="entry-bal">बाकी: ${formatINR(item.balance)}</span>
             </div>
           </div>
         `;
       }).join('');
+
+      container.innerHTML = incomingHtml + itemsHtml;
     }
 
     function openAllUdharPage() {
       document.getElementById('dashboardPage').classList.add('hide');
       document.getElementById('allUdharPage').classList.remove('hide');
       const onlyUdhar = allTransactions.filter(t => t.type === 'UDHAR');
-      renderEntries(onlyUdhar, 'allUdharContainer');
+      const incomingUdhar = incomingEntries.filter(t => t.type === 'UDHAR');
+      renderEntries(onlyUdhar, 'allUdharContainer', { customIncoming: incomingUdhar });
+      pushAppState('allUdhar');
     }
 
-    function closeAllUdharPage() {
+    function closeAllUdharPage(fromButton = false) {
       document.getElementById('allUdharPage').classList.add('hide');
       document.getElementById('dashboardPage').classList.remove('hide');
+      if (fromButton && !isHandlingPopState && history.state && history.state.udharRoute === 'allUdhar') {
+        history.back();
+      }
+    }
+
+    function openItemGraphPage() {
+      document.getElementById('dashboardPage').classList.add('hide');
+      document.getElementById('itemGraphPage').classList.remove('hide');
+      renderItemFrequencyGraph();
+      pushAppState('itemGraph');
+    }
+
+    function closeItemGraphPage(fromButton = false) {
+      document.getElementById('itemGraphPage').classList.add('hide');
+      document.getElementById('dashboardPage').classList.remove('hide');
+      if (fromButton && !isHandlingPopState && history.state && history.state.udharRoute === 'itemGraph') {
+        history.back();
+      }
+    }
+
+    function renderItemFrequencyGraph() {
+      const container = document.getElementById('itemGraphContainer');
+      const udharList = allTransactions.filter(t => t.type === 'UDHAR');
+
+      if (!udharList || udharList.length === 0) {
+        container.innerHTML = `<div class="empty-state">ग्राफ़ दिखाने के लिए अभी कोई उधार प्रविष्टि नहीं है</div>`;
+        return;
+      }
+
+      const itemMap = {};
+      udharList.forEach(tx => {
+        const raw = String(tx.description || '').trim();
+        const labelText = raw || 'उधार';
+        const parts = labelText.split(/[,+&।]+/).map(s => s.trim()).filter(Boolean);
+        const itemsToCount = parts.length > 0 ? parts : [labelText];
+
+        itemsToCount.forEach(part => {
+          const key = part.toLowerCase();
+          if (!itemMap[key]) {
+            itemMap[key] = {
+              name: part.charAt(0).toUpperCase() + part.slice(1),
+              count: 0,
+              totalAmount: 0
+            };
+          }
+          itemMap[key].count += 1;
+          itemMap[key].totalAmount += Number(tx.amount || 0);
+        });
+      });
+
+      const sortedItems = Object.values(itemMap).sort((a, b) => {
+        if (b.count !== a.count) return b.count - a.count;
+        return b.totalAmount - a.totalAmount;
+      });
+
+      const maxCount = sortedItems[0].count;
+      const topItem = sortedItems[0];
+      const barColors = [
+        'linear-gradient(90deg, #1d4ed8, #3b82f6)',
+        'linear-gradient(90deg, #0d9488, #14b8a6)',
+        'linear-gradient(90deg, #d97706, #f59e0b)',
+        'linear-gradient(90deg, #7c3aed, #8b5cf6)',
+        'linear-gradient(90deg, #e11d48, #f43f5e)'
+      ];
+
+      const barsHtml = sortedItems.map((item, idx) => {
+        const pct = Math.max(8, Math.round((item.count / maxCount) * 100));
+        const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : 'rank-other';
+        const barColor = barColors[idx % barColors.length];
+
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <div class="bar-item-name">
+                <span class="rank-badge ${rankClass}">#${idx + 1}</span>
+                <span class="bar-item-text">${escapeHtml(item.name)}</span>
+              </div>
+              <div class="bar-stats">
+                ${item.count} बार <span>(${formatINR(item.totalAmount)})</span>
+              </div>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%; background: ${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="analytics-summary-grid">
+          <div class="stat-mini-card">
+            <p class="stat-mini-label">नंबर 1 सामान</p>
+            <p class="stat-mini-val" style="color: var(--primary);">${escapeHtml(topItem.name)}</p>
+          </div>
+          <div class="stat-mini-card">
+            <p class="stat-mini-label">कुल उधार प्रविष्टियाँ</p>
+            <p class="stat-mini-val">${udharList.length} बार</p>
+          </div>
+        </div>
+
+        <div class="graph-card">
+          <div class="graph-card-head">
+            <h3 class="graph-card-title">सामान आवृत्ति चार्ट</h3>
+            <span class="graph-pill">${sortedItems.length} अलग-अलग सामान</span>
+          </div>
+          ${barsHtml}
+        </div>
+      `;
     }
 
     function openModal(type) {
       document.getElementById('txType').value = type;
       const isUdhar = type === 'UDHAR';
-      document.getElementById('modalTitle').textContent = isUdhar ? 'Add Udhar' : 'Add Payment (Paid)';
+      document.getElementById('modalTitle').textContent = isUdhar ? 'उधार जोड़ें' : 'भुगतान / जमा जोड़ें';
       const saveBtn = document.getElementById('saveTxBtn');
       saveBtn.className = `btn ${isUdhar ? 'btn-danger' : 'btn-success'}`;
+      setButtonBusy('saveTxBtn', false);
       document.getElementById('txModal').classList.remove('hide');
+      pushAppState('modal');
       document.getElementById('txAmount').focus();
     }
 
     function closeModal() {
+      const wasVisible = !document.getElementById('txModal').classList.contains('hide');
       document.getElementById('txModal').classList.add('hide');
       document.getElementById('txAmount').value = '';
       document.getElementById('txDesc').value = '';
+      if (wasVisible && !isHandlingPopState && history.state && history.state.udharRoute === 'modal') {
+        history.back();
+      }
     }
 
     async function submitTransaction() {
       const type = document.getElementById('txType').value;
-      const amount = document.getElementById('txAmount').value.trim();
-      const description = document.getElementById('txDesc').value.trim();
+      const amount = Number(document.getElementById('txAmount').value.trim());
+      const rawDesc = document.getElementById('txDesc').value.trim();
+      const description = rawDesc || (type === 'PAID' ? 'जमा' : 'उधार');
 
-      if (!amount || Number(amount) <= 0) {
-        return showAlert("Sahi amount dalein");
+      if (!amount || amount <= 0) {
+        return showAlert("कृपया सही राशि डालें");
       }
 
-      closeModal();
-      showLoader(true);
-      const res = await callApi({
-        action: 'add_transaction',
-        userId: currentUser.userId,
+      setButtonBusy('saveTxBtn', true, 'सहेजा जा रहा है...');
+
+      const tempId = 'inc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const prevTotalDue = currentTotalDue;
+      const updatedDue = type === 'UDHAR' ? currentTotalDue + amount : currentTotalDue - amount;
+
+      const incomingProc = {
+        tempId,
         description,
         type,
-        amount
-      });
-      showLoader(false);
+        amount,
+        balance: updatedDue,
+        date: new Date().toISOString()
+      };
 
-      if (res.status === 'success') {
-        await loadDashboardData();
-      } else {
-        showAlert(res.message || "Entry save nahi ho payi");
+      incomingEntries = [incomingProc, ...incomingEntries];
+      entriesReady = true;
+
+      setTimeout(() => {
+        setButtonBusy('saveTxBtn', false);
+        closeModal();
+        refreshVisibleViews();
+      }, 150);
+
+      try {
+        const res = await callApi({
+          action: 'add_transaction',
+          userId: currentUser.userId,
+          description,
+          type,
+          amount
+        });
+
+        incomingEntries = incomingEntries.filter(item => item.tempId !== tempId);
+
+        if (res.status === 'success') {
+          const committedEntry = {
+            description,
+            type,
+            amount,
+            balance: updatedDue,
+            date: new Date().toISOString(),
+            _pending: false
+          };
+          allTransactions = [committedEntry, ...allTransactions];
+          currentTotalDue = updatedDue;
+          saveCache(allTransactions, currentTotalDue);
+          refreshVisibleViews();
+          syncDashboardInBackground();
+        } else {
+          currentTotalDue = prevTotalDue;
+          refreshVisibleViews();
+          showAlert(res.message || "प्रविष्टि सहेजी नहीं जा सकी");
+        }
+      } catch (e) {
+        incomingEntries = incomingEntries.filter(item => item.tempId !== tempId);
+        const fallbackEntry = {
+          description,
+          type,
+          amount,
+          balance: updatedDue,
+          date: new Date().toISOString(),
+          _pending: false
+        };
+        allTransactions = [fallbackEntry, ...allTransactions];
+        currentTotalDue = updatedDue;
+        saveCache(allTransactions, currentTotalDue);
+        refreshVisibleViews();
       }
     }
   </script>
