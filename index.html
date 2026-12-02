@@ -1467,7 +1467,7 @@
       <input type="number" id="txAmount" inputmode="decimal" placeholder="0" class="input-control">
 
       <label class="field-label">नोट / विवरण</label>
-      <input type="text" id="txDesc" placeholder="क्या सामान दिया या भुगतान विवरण" class="input-control">
+      <input type="text" id="txDesc" placeholder="सामान का विवरण" class="input-control">
 
       <button onclick="submitTransaction()" id="saveTxBtn" class="btn btn-danger">
         <span class="btn-content">प्रविष्टि सहेजें</span>
@@ -1676,19 +1676,16 @@
       ctx.roundRect(0, 0, size, size, 110 * s);
       ctx.fill();
 
-      // Ledger Book
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
       ctx.roundRect(118 * s, 92 * s, 276 * s, 328 * s, 42 * s);
       ctx.fill();
 
-      // Left Spine
       ctx.fillStyle = '#93C5FD';
       ctx.beginPath();
       ctx.roundRect(118 * s, 92 * s, 56 * s, 328 * s, 18 * s);
       ctx.fill();
 
-      // Rupee Symbol
       ctx.strokeStyle = '#1D4ED8';
       ctx.lineWidth = 22 * s;
       ctx.lineCap = 'round';
@@ -1706,7 +1703,6 @@
       ctx.lineTo(314 * s, 320 * s);
       ctx.stroke();
 
-      // Check Badge
       ctx.fillStyle = '#16A34A';
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 16 * s;
@@ -2266,6 +2262,7 @@
       document.getElementById('txType').value = type;
       const isUdhar = type === 'UDHAR';
       document.getElementById('modalTitle').textContent = isUdhar ? 'उधार जोड़ें' : 'भुगतान / जमा जोड़ें';
+      document.getElementById('txDesc').placeholder = isUdhar ? 'सामान का विवरण' : 'भुगतान का विवरण';
       document.getElementById('modalCurrentBalance').textContent = formatINR(currentTotalDue);
       const saveBtn = document.getElementById('saveTxBtn');
       saveBtn.className = `btn ${isUdhar ? 'btn-danger' : 'btn-success'}`;
