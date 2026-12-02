@@ -81,15 +81,16 @@
       white-space: nowrap;
     }
 
-    /* FULL SCREEN MOBILE AUTH SCREENS (NO SCROLL NEEDED) */
+    /* FULL SCREEN MOBILE AUTH SCREENS (HEADING & INPUT STABLE AT TOP, BUTTON CLEAR ABOVE SAFE AREA) */
     .auth-screen {
       flex: 1;
       height: 100%;
+      width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: #ffffff;
-      padding: 18px 20px 20px 20px;
+      padding: 18px 20px calc(24px + env(safe-area-inset-bottom, 12px)) 20px;
       overflow: hidden;
     }
 
@@ -97,7 +98,7 @@
       display: flex;
       flex-direction: column;
       flex: 1;
-      justify-content: center;
+      justify-content: flex-start;
       min-height: 0;
     }
 
@@ -108,6 +109,7 @@
       justify-content: space-between;
       flex-shrink: 0;
       min-height: 36px;
+      margin-bottom: 6px;
     }
 
     .auth-back-btn {
@@ -125,7 +127,7 @@
 
     .brand-box {
       text-align: center;
-      margin: 4px 0 20px 0;
+      margin: 8px 0 22px 0;
     }
 
     .logo-wrap {
@@ -274,6 +276,7 @@
     .auth-bottom {
       padding-top: 12px;
       flex-shrink: 0;
+      background: #ffffff;
     }
 
     .btn {
@@ -567,7 +570,7 @@
       flex-shrink: 0;
       background: var(--card);
       border-top: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 6px)) 14px;
       box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
       z-index: 30;
     }
@@ -793,18 +796,18 @@
 
     <!-- STEP 2: OTP VERIFICATION & REGISTRATION FULL SCREEN PAGE -->
     <div id="otpStepPage" class="auth-screen hide">
-      <div class="auth-nav">
-        <button onclick="backToMobilePage()" class="auth-back-btn" title="Back">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-        </button>
-        <span style="font-size: 12px; font-weight: 700; color: var(--muted);">OTP Verification</span>
-        <div style="width: 36px;"></div>
-      </div>
+      <div class="auth-top">
+        <div class="auth-nav">
+          <button onclick="backToMobilePage()" class="auth-back-btn" title="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <span style="font-size: 12px; font-weight: 700; color: var(--muted);">OTP Verification</span>
+          <div style="width: 36px;"></div>
+        </div>
 
-      <div class="auth-top" style="justify-content: flex-start; padding-top: 6px;">
         <div class="brand-box" style="margin-bottom: 14px;">
           <div class="logo-wrap" style="width: 58px; height: 58px; border-radius: 16px; margin-bottom: 8px;">
             <svg width="58" height="58" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -988,6 +991,17 @@
     let currentUser = JSON.parse(localStorage.getItem('udhar_user')) || null;
     let allTransactions = [];
 
+    // Dynamic Viewport Height Fix for Mobile Browsers & Address/Nav Bars
+    function syncAppHeight() {
+      const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.querySelector('.app-shell').style.height = vh + 'px';
+    }
+    syncAppHeight();
+    window.addEventListener('resize', syncAppHeight);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncAppHeight);
+    }
+
     (function setupPWA() {
       const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84"><rect width="84" height="84" rx="22" fill="#1D4ED8"/><rect x="20" y="16" width="44" height="52" rx="7" fill="#FFFFFF"/><rect x="20" y="16" width="9" height="52" rx="3" fill="#93C5FD"/><path d="M38 30H54M38 37H54M47 30C50.5 30 52 32 52 34.5C52 37 50.5 39 46.5 39H38L51.5 52" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="60" r="12" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/><path d="M57 60L60.5 63.5L67.5 56.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
@@ -1028,6 +1042,7 @@
       e.preventDefault();
       deferredPrompt = e;
       document.getElementById('installBanner').classList.remove('hide');
+      syncAppHeight();
     });
 
     document.getElementById('installBtn').addEventListener('click', async () => {
@@ -1036,6 +1051,7 @@
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === 'accepted') {
         document.getElementById('installBanner').classList.add('hide');
+        syncAppHeight();
       }
       deferredPrompt = null;
     });
@@ -1095,6 +1111,7 @@
     }
 
     window.onload = () => {
+      syncAppHeight();
       if (currentUser) showDashboard();
     };
 
