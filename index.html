@@ -158,12 +158,21 @@
       background: #e2e8f0;
     }
 
+    .mobile-row-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
     .change-number-btn {
       background: var(--primary-light);
       color: var(--primary-dark);
       border: 1px solid #bfdbfe;
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 4px 11px;
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
@@ -219,7 +228,6 @@
       font-size: 12.5px;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-top: 8px;
     }
 
     .status-toast {
@@ -1036,12 +1044,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .modal-title {
       margin: 0;
       font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-wallet-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 800;
     }
 
@@ -1054,6 +1083,7 @@
       font-size: 18px;
       color: #475569;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Professional App Alert Dialog */
@@ -1186,9 +1216,7 @@
             </svg>
           </button>
           <span style="font-size: 12px; font-weight: 700; color: var(--muted);">ओटीपी सत्यापन</span>
-          <button onclick="changeMobileNumber()" class="change-number-btn" title="नंबर बदलें">
-            <span>नंबर बदलें</span>
-          </button>
+          <div style="width: 36px;"></div>
         </div>
 
         <div class="brand-box" style="margin-bottom: 14px;">
@@ -1203,9 +1231,14 @@
             </svg>
           </div>
           <h2 class="brand-title" style="font-size: 21px;">ओटीपी सत्यापित करें</h2>
-          <div class="mobile-pill">
-            <span>+91</span>
-            <span id="displayOtpMobile"></span>
+          <div class="mobile-row-inline">
+            <div class="mobile-pill">
+              <span>+91</span>
+              <span id="displayOtpMobile"></span>
+            </div>
+            <button onclick="changeMobileNumber()" class="change-number-btn" title="नंबर बदलें">
+              <span>नंबर बदलें</span>
+            </button>
           </div>
         </div>
 
@@ -1373,7 +1406,17 @@
   <div id="txModal" class="modal-backdrop hide">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modalTitle" class="modal-title">उधार जोड़ें</h3>
+        <div class="modal-title-group">
+          <h3 id="modalTitle" class="modal-title">उधार जोड़ें</h3>
+          <span class="modal-wallet-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+            </svg>
+            <span id="modalCurrentBalance">₹ 0</span>
+          </span>
+        </div>
         <button onclick="handleBackAction()" class="close-x">&times;</button>
       </div>
 
@@ -1798,6 +1841,7 @@
 
     function refreshVisibleViews() {
       document.getElementById('totalDueAmount').textContent = formatINR(currentTotalDue);
+      document.getElementById('modalCurrentBalance').textContent = formatINR(currentTotalDue);
       renderEntries(allTransactions, 'entriesContainer', { includeIncoming: true });
 
       if (!document.getElementById('allUdharPage').classList.contains('hide')) {
@@ -2023,6 +2067,7 @@
       document.getElementById('txType').value = type;
       const isUdhar = type === 'UDHAR';
       document.getElementById('modalTitle').textContent = isUdhar ? 'उधार जोड़ें' : 'भुगतान / जमा जोड़ें';
+      document.getElementById('modalCurrentBalance').textContent = formatINR(currentTotalDue);
       const saveBtn = document.getElementById('saveTxBtn');
       saveBtn.className = `btn ${isUdhar ? 'btn-danger' : 'btn-success'}`;
       setButtonBusy('saveTxBtn', false);
