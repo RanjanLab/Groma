@@ -34,8 +34,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      overflow-x: hidden;
+      line-height: 1.4;
+      overflow: hidden;
     }
 
     .hide {
@@ -46,7 +46,7 @@
       max-width: 520px;
       margin: 0 auto;
       height: 100dvh;
-      min-height: 100vh;
+      min-height: 100%;
       position: relative;
       background: var(--bg);
       display: flex;
@@ -58,12 +58,12 @@
     .install-banner {
       background: linear-gradient(90deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 10px 16px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       flex-shrink: 0;
       z-index: 40;
@@ -74,34 +74,39 @@
       color: var(--primary-dark);
       border: none;
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    /* FULL SCREEN MOBILE AUTH SCREENS */
+    /* FULL SCREEN MOBILE AUTH SCREENS (NO SCROLL NEEDED) */
     .auth-screen {
       flex: 1;
+      height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: #ffffff;
-      padding: 24px 20px 24px 20px;
-      overflow-y: auto;
+      padding: 18px 20px 20px 20px;
+      overflow: hidden;
     }
 
     .auth-top {
       display: flex;
       flex-direction: column;
+      flex: 1;
+      justify-content: center;
+      min-height: 0;
     }
 
     .auth-nav {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      flex-shrink: 0;
       min-height: 36px;
     }
 
@@ -109,9 +114,9 @@
       background: #f1f5f9;
       color: var(--text);
       border: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -120,15 +125,15 @@
 
     .brand-box {
       text-align: center;
-      margin: 12px 0 28px 0;
+      margin: 4px 0 20px 0;
     }
 
     .logo-wrap {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 14px auto;
-      border-radius: 22px;
-      box-shadow: 0 10px 25px rgba(29, 78, 216, 0.22);
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px auto;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.2);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -137,15 +142,15 @@
 
     .brand-title {
       margin: 0;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       color: var(--text);
       letter-spacing: -0.3px;
     }
 
     .brand-sub {
-      margin: 6px 0 0 0;
-      font-size: 14px;
+      margin: 4px 0 0 0;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -156,32 +161,32 @@
       background: var(--primary-light);
       color: var(--primary-dark);
       font-weight: 700;
-      font-size: 13px;
-      padding: 6px 14px;
+      font-size: 12.5px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .status-toast {
       background: var(--success-bg);
       color: var(--success);
       border: 1px solid #bbf7d0;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       text-align: center;
     }
 
     .field-label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .phone-input-group {
@@ -200,8 +205,8 @@
     }
 
     .country-code {
-      padding: 14px 14px;
-      font-size: 16px;
+      padding: 13px 13px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--text);
       background: #eef2ff;
@@ -212,8 +217,8 @@
       width: 100%;
       border: none;
       background: transparent;
-      padding: 14px 14px;
-      font-size: 17px;
+      padding: 13px 14px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text);
       outline: none;
@@ -222,14 +227,14 @@
 
     .input-control {
       width: 100%;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border: 2px solid #cbd5e1;
-      border-radius: 14px;
-      font-size: 16px;
+      border-radius: 13px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--text);
       background: #f8fafc;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
@@ -244,37 +249,39 @@
       border-color: #86efac !important;
       text-align: center;
       font-weight: 900;
-      font-size: 24px;
-      letter-spacing: 10px;
+      font-size: 22px;
+      letter-spacing: 9px;
       color: var(--success) !important;
-      padding: 15px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
     .reg-box {
-      margin-top: 10px;
-      padding: 16px;
-      border-radius: 16px;
+      margin-top: 4px;
+      padding: 12px 14px;
+      border-radius: 14px;
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
     }
 
     .reg-hint {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--primary-dark);
-      margin: 0 0 12px 0;
+      margin: 0 0 8px 0;
     }
 
     .auth-bottom {
-      padding-top: 16px;
+      padding-top: 12px;
+      flex-shrink: 0;
     }
 
     .btn {
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 15px 18px;
-      font-size: 16px;
+      padding: 14px 18px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #fff;
       cursor: pointer;
@@ -622,14 +629,14 @@
       color: #bfdbfe;
     }
 
-    /* Modal */
+    /* TOP MODAL FOR ADD UDHAR & PAID */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.62);
       z-index: 50;
       display: flex;
-      align-items: flex-end;
+      align-items: flex-start;
       justify-content: center;
       padding: 14px;
     }
@@ -641,6 +648,7 @@
       border-radius: 22px;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      margin-top: 6px;
     }
 
     .modal-head {
@@ -741,10 +749,10 @@
     <!-- STEP 1: MOBILE NUMBER FULL SCREEN PAGE -->
     <div id="mobileStepPage" class="auth-screen">
       <div class="auth-top">
-        <div class="brand-box" style="margin-top: 24px;">
+        <div class="brand-box">
           <!-- Professional Udhar Khata Logo -->
           <div class="logo-wrap">
-            <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="72" height="72" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="ukGrad" x1="0" y1="0" x2="84" y2="84" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#2563EB"/>
@@ -752,13 +760,9 @@
                 </linearGradient>
               </defs>
               <rect width="84" height="84" rx="22" fill="url(#ukGrad)"/>
-              <!-- Ledger Book Base -->
               <rect x="20" y="16" width="44" height="52" rx="7" fill="#FFFFFF"/>
-              <!-- Book Spine -->
               <rect x="20" y="16" width="9" height="52" rx="3" fill="#93C5FD"/>
-              <!-- Rupee Symbol Inside Ledger -->
               <path d="M38 30H54M38 37H54M47 30C50.5 30 52 32 52 34.5C52 37 50.5 39 46.5 39H38L51.5 52" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Green Verified Badge -->
               <circle cx="62" cy="60" r="12" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
               <path d="M57 60L60.5 63.5L67.5 56.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -789,21 +793,21 @@
 
     <!-- STEP 2: OTP VERIFICATION & REGISTRATION FULL SCREEN PAGE -->
     <div id="otpStepPage" class="auth-screen hide">
-      <div class="auth-top">
-        <div class="auth-nav">
-          <button onclick="backToMobilePage()" class="auth-back-btn" title="Back">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-          </button>
-          <span style="font-size: 12px; font-weight: 700; color: var(--muted);">OTP Verification</span>
-          <div style="width: 38px;"></div>
-        </div>
+      <div class="auth-nav">
+        <button onclick="backToMobilePage()" class="auth-back-btn" title="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <span style="font-size: 12px; font-weight: 700; color: var(--muted);">OTP Verification</span>
+        <div style="width: 36px;"></div>
+      </div>
 
-        <div class="brand-box" style="margin-bottom: 22px;">
-          <div class="logo-wrap" style="width: 68px; height: 68px; border-radius: 18px;">
-            <svg width="68" height="68" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="auth-top" style="justify-content: flex-start; padding-top: 6px;">
+        <div class="brand-box" style="margin-bottom: 14px;">
+          <div class="logo-wrap" style="width: 58px; height: 58px; border-radius: 16px; margin-bottom: 8px;">
+            <svg width="58" height="58" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="84" height="84" rx="22" fill="#1D4ED8"/>
               <rect x="20" y="16" width="44" height="52" rx="7" fill="#FFFFFF"/>
               <rect x="20" y="16" width="9" height="52" rx="3" fill="#93C5FD"/>
@@ -812,7 +816,7 @@
               <path d="M57 60L60.5 63.5L67.5 56.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h2 class="brand-title" style="font-size: 22px;">OTP Verify Karein</h2>
+          <h2 class="brand-title" style="font-size: 21px;">OTP Verify Karein</h2>
           <div class="mobile-pill">
             <span>+91</span>
             <span id="displayOtpMobile"></span>
@@ -943,7 +947,7 @@
     </div>
   </div>
 
-  <!-- TRANSACTION MODAL -->
+  <!-- TOP MODAL FOR ADD UDHAR & PAID -->
   <div id="txModal" class="modal-backdrop hide">
     <div class="modal-card">
       <div class="modal-head">
@@ -1106,7 +1110,6 @@
       return await res.json();
     }
 
-    // Step 1 -> Step 2 (Get OTP & Open New OTP Screen)
     async function goToOtpPage() {
       const mobile = document.getElementById('authMobile').value.trim();
       if (!/^\d{10}$/.test(mobile)) {
@@ -1123,13 +1126,11 @@
         document.getElementById('displayOtpMobile').textContent = mobile;
         document.getElementById('authOtp').value = res.otp;
 
-        // Reset OTP page state
         document.getElementById('registerSection').classList.add('hide');
         document.getElementById('regName').value = '';
         document.getElementById('loginActionBtn').classList.remove('hide');
         document.getElementById('registerActionBtn').classList.add('hide');
 
-        // Switch page
         document.getElementById('mobileStepPage').classList.add('hide');
         document.getElementById('otpStepPage').classList.remove('hide');
       } else {
@@ -1146,7 +1147,6 @@
       document.getElementById('registerActionBtn').classList.add('hide');
     }
 
-    // Step 2: Click Login -> Check if registered
     async function verifyOtpAndLogin() {
       const mobile = document.getElementById('authMobile').value.trim();
       const otp = document.getElementById('authOtp').value.trim();
@@ -1164,7 +1164,6 @@
           localStorage.setItem('udhar_user', JSON.stringify(currentUser));
           showDashboard();
         } else {
-          // Not registered: show Name input and Register button
           document.getElementById('loginActionBtn').classList.add('hide');
           document.getElementById('registerSection').classList.remove('hide');
           document.getElementById('registerActionBtn').classList.remove('hide');
@@ -1175,7 +1174,6 @@
       }
     }
 
-    // Step 2 (Unregistered): Click Register -> Success Message & Redirect to Login Page
     async function handleRegister() {
       const name = document.getElementById('regName').value.trim();
       const mobile = document.getElementById('authMobile').value.trim();
@@ -1186,7 +1184,6 @@
       showLoader(false);
 
       if (res.status === 'success') {
-        // Redirect back to Login Page (Mobile Page) with success message
         backToMobilePage();
         const toast = document.getElementById('authToast');
         toast.textContent = "Registration safaltapoorvak ho gaya! Ab Get OTP par click karke Login karein.";
