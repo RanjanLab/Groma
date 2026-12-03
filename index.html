@@ -1469,6 +1469,9 @@
       <label class="field-label">नोट / विवरण</label>
       <input type="text" id="txDesc" placeholder="सामान का विवरण" class="input-control">
 
+      <label class="field-label">तारीख (Date)</label>
+      <input type="date" id="txDate" class="input-control">
+
       <button onclick="submitTransaction()" id="saveTxBtn" class="btn btn-danger">
         <span class="btn-content">प्रविष्टि सहेजें</span>
       </button>
@@ -1503,6 +1506,43 @@
     let isSyncing = false;
     let entriesReady = allTransactions.length > 0;
     let incomingEntries = [];
+
+    function getTodayISTDateValue() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach(p => { map[p.type] = p.value; });
+      return `${map.year}-${map.month}-${map.day}`;
+    }
+
+    function buildDateFromInput(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        return new Date().toISOString();
+      }
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const now = new Date();
+      const istTimeParts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now).split(':').map(Number);
+      const [hh, mm, ss] = istTimeParts;
+      const isoWithIST = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}+05:30`;
+      const dt = new Date(isoWithIST);
+      return isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString();
+    }
+
+    function clearModalFields() {
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txDesc').value = '';
+      document.getElementById('txDate').value = getTodayISTDateValue();
+    }
 
     function spawnTouchRipple(x, y) {
       const ripple = document.createElement('span');
@@ -1575,8 +1615,7 @@
       }
       if (route === 'modal') {
         document.getElementById('txModal').classList.add('hide');
-        document.getElementById('txAmount').value = '';
-        document.getElementById('txDesc').value = '';
+        clearModalFields();
         return;
       }
       if (route === 'allUdhar') {
@@ -1604,8 +1643,7 @@
         document.getElementById('customAlert').classList.add('hide');
       } else if (route === 'modal') {
         document.getElementById('txModal').classList.add('hide');
-        document.getElementById('txAmount').value = '';
-        document.getElementById('txDesc').value = '';
+        clearModalFields();
       } else if (route === 'allUdhar') {
         document.getElementById('allUdharPage').classList.add('hide');
         document.getElementById('dashboardPage').classList.remove('hide');
@@ -1900,6 +1938,7 @@
     window.onload = () => {
       syncAppHeight();
       updateInstallButtonsVisibility();
+      document.getElementById('txDate').value = getTodayISTDateValue();
       try {
         history.replaceState({ udharRoute: currentUser ? 'dashboard' : 'mobile', ts: Date.now() }, '');
       } catch (e) {}
@@ -2263,6 +2302,7 @@
       const isUdhar = type === 'UDHAR';
       document.getElementById('modalTitle').textContent = isUdhar ? 'उधार जोड़ें' : 'भुगतान / जमा जोड़ें';
       document.getElementById('txDesc').placeholder = isUdhar ? 'सामान का विवरण' : 'भुगतान का विवरण';
+      document.getElementById('txDate').value = getTodayISTDateValue();
       document.getElementById('modalCurrentBalance').textContent = formatINR(currentTotalDue);
       const saveBtn = document.getElementById('saveTxBtn');
       saveBtn.className = `btn ${isUdhar ? 'btn-danger' : 'btn-success'}`;
@@ -2275,8 +2315,7 @@
     function closeModal() {
       const wasVisible = !document.getElementById('txModal').classList.contains('hide');
       document.getElementById('txModal').classList.add('hide');
-      document.getElementById('txAmount').value = '';
-      document.getElementById('txDesc').value = '';
+      clearModalFields();
       if (wasVisible && !isHandlingPopState && history.state && history.state.udharRoute === 'modal') {
         history.back();
       }
@@ -2286,14 +2325,20 @@
       const type = document.getElementById('txType').value;
       const amount = Number(document.getElementById('txAmount').value.trim());
       const rawDesc = document.getElementById('txDesc').value.trim();
+      const rawDate = document.getElementById('txDate').value.trim();
       const description = rawDesc || (type === 'PAID' ? 'जमा' : 'उधार');
 
       if (!amount || amount <= 0) {
         return showAlert("कृपया सही राशि डालें");
       }
 
+      if (!rawDate) {
+        return showAlert("कृपया तारीख चुनें");
+      }
+
       setButtonBusy('saveTxBtn', true, 'सहेजा जा रहा है...');
 
+      const entryDateIso = buildDateFromInput(rawDate);
       const tempId = 'inc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       const prevTotalDue = currentTotalDue;
       const updatedDue = type === 'UDHAR' ? currentTotalDue + amount : currentTotalDue - amount;
@@ -2304,7 +2349,7 @@
         type,
         amount,
         balance: updatedDue,
-        date: new Date().toISOString()
+        date: entryDateIso
       };
 
       incomingEntries = [incomingProc, ...incomingEntries];
@@ -2322,7 +2367,8 @@
           userId: currentUser.userId,
           description,
           type,
-          amount
+          amount,
+          date: entryDateIso
         });
 
         incomingEntries = incomingEntries.filter(item => item.tempId !== tempId);
@@ -2333,7 +2379,7 @@
             type,
             amount,
             balance: updatedDue,
-            date: new Date().toISOString(),
+            date: entryDateIso,
             _pending: false
           };
           allTransactions = [committedEntry, ...allTransactions];
@@ -2353,7 +2399,7 @@
           type,
           amount,
           balance: updatedDue,
-          date: new Date().toISOString(),
+          date: entryDateIso,
           _pending: false
         };
         allTransactions = [fallbackEntry, ...allTransactions];
